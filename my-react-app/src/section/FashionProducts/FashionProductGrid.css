@@ -1,0 +1,91 @@
+/* SECTION */
+.fashion-products {
+  background: #f6f6f4;
+  padding-bottom:  80px;
+}
+
+/* CATEGORY BAR */
+.fashion-category-bar {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  margin: 24px 0 32px;
+}
+
+.fashion-category-bar span {
+  cursor: pointer;
+  color: #000;
+}
+
+/* GRID */
+.fashion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* PRODUCT CARD */
+.fashion-product {
+  position: relative;           /*  CỰC KỲ QUAN TRỌNG */
+  padding: 16px;
+}
+
+/* HOVER BORDER */
+.fashion-product::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.fashion-product:hover::after {
+  opacity: 1;
+}
+
+/* IMAGE */
+.fashion-product-image {
+  width: 100%;
+  aspect-ratio: 3 / 5;          /* giống boots site mẫu */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f6f4;
+}
+
+.fashion-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;          /* KHÔNG CẮT ẢNH */
+}
+
+/* INFO */
+.fashion-product-info {
+  margin-top: 16px;
+  color: #000;
+}
+
+.fashion-product-info h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.fashion-product-info .price {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* COLOR DOTS */
+.color-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.color-dots span {
+  width: 10px;
+  height: 10px;
+  background: #000;
+}

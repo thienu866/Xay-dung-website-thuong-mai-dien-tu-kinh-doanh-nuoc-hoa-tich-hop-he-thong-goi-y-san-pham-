@@ -1,0 +1,55 @@
+.pp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 9999;
+
+  /* ✅ cho phép cuộn nếu nội dung cao */
+  overflow: auto;
+  padding: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ✅ modal có giới hạn chiều cao theo màn hình và tự cuộn */
+.pp-modal {
+  width: 460px;
+  max-width: calc(100vw - 32px);
+
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  position: relative;
+}
+
+/* ✅ nút X luôn nhìn thấy khi scroll trong modal */
+.pp-close {
+  position: sticky;
+  top: 8px;
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+
+  background: rgba(255,255,255,.9);
+  border-radius: 999px;
+  z-index: 999999; /* ✅ tránh bị iframe đè */
+}
+
+.pp-title {
+  font-weight: 700;
+  margin: 8px 0 12px;
+}

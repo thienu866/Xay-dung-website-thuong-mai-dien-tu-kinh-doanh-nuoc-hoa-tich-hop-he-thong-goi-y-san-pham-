@@ -1,0 +1,75 @@
+.auth-header{
+  background: #fff;
+}
+
+/* Top row */
+.auth-top{
+  height: 88px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.auth-logo{
+  text-decoration: none;
+  color: inherit;
+
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.auth-logo:hover{
+  opacity: 0.85;
+}
+
+.auth-divider{
+  height: 1px;
+  background: rgba(0,0,0,0.10);
+}
+
+/* Bottom row: giống Harrods (nhỏ, gọn) */
+.auth-bottom{
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* đưa back về trái */
+  padding: 0 12px;            /* sát mép hơn (hoặc 0 8px) */
+}
+
+.auth-back{
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 6px 10px;       /* tạo “vùng bấm” gọn */
+  border-radius: 999px;
+
+  font-size: 11px;         /* nhỏ giống hình */
+  letter-spacing: 0.22em;  /* giãn chữ */
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(0,0,0,0.55);
+  line-height: 1;          /* tránh cao dòng */
+}
+
+.auth-back:hover{
+  color: rgba(0,0,0,0.85);
+  background: rgba(0,0,0,0.04);
+}
+
+.auth-back-icon{
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+}
+
+.auth-back-icon svg{
+  width: 16px;
+  height: 16px;
+}

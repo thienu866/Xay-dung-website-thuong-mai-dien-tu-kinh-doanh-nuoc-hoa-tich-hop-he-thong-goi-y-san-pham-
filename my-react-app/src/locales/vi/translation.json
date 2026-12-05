@@ -1,0 +1,587 @@
+{
+  "nav": {
+    "fragrances": "NƯỚC HOA",
+    "happyHolidays": "KHUYẾN MÃI",
+    "fragranceUniverse": "THẾ GIỚI NƯỚC HOA",
+    "fashion": "THỜI TRANG",
+    "finder": "TƯ VẤN",
+    "admin": "QUẢN TRỊ"
+  },
+  
+  "auth": {
+    "signIn": "ĐĂNG NHẬP",
+    "signUp": "ĐĂNG KÝ",
+    "logout": "ĐĂNG XUẤT",
+
+    "signinPage": {
+      "subtitle": "Chào mừng quay trở lại. Vui lòng nhập thông tin của bạn.",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "submitting": "Đang đăng nhập...",
+      "noAccount": "Chưa có tài khoản?",
+      "error": "Đăng nhập thất bại"
+    },
+    "signupPage": {
+      "subtitle": "Tạo tài khoản của bạn chỉ trong một phút.",
+      "name": "Họ và tên",
+      "namePlaceholder": "Tên của bạn",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "submitting": "Đang tạo tài khoản...",
+      "submit": "Tạo tài khoản",
+      "hasAccount": "Đã có tài khoản?",
+      "error": "Đăng ký thất bại"
+    }
+  }
+,
+
+  "aria": {
+    "cart": "Giỏ hàng",
+    "profile": "Tài khoản",
+    "contact": "Liên hệ",
+    "locator": "Cửa hàng",
+    "search": "Tìm kiếm"
+  },
+  "lang": {
+    "en": "EN",
+    "vi": "VI"
+  },
+  "profile": {
+    "tier": "HẠNG XANH",
+    "hello": "Xin chào, {{name}}",
+    "points": "Điểm",
+    "redeemable": "Giá trị quy đổi",
+    "yourAccount": "TÀI KHOẢN CỦA BẠN",
+
+    "cards": {
+      "ordersTitle": "Đơn hàng & Trả hàng",
+      "ordersDesc": "Xem và theo dõi đơn hàng và trả hàng",
+      "ordersLink": "Xem đơn hàng và trả hàng",
+
+      "commTitle": "Tùy chọn liên lạc",
+      "commDesc": "Cập nhật thông tin mới nhất từ Harrods",
+      "commLink": "Quản lý tùy chọn liên lạc",
+
+      "addressTitle": "Quản lý địa chỉ",
+      "addressDesc": "Thêm địa chỉ của bạn",
+      "addressLink": "Quản lý địa chỉ",
+
+      "emailTitle": "Cập nhật Email",
+      "emailDesc": "Hiện tại: {{email}}",
+      "emailLink": "Đổi email bằng OTP",
+
+      "phoneTitle": "Cập nhật SĐT",
+      "phoneDescCurrent": "Hiện tại: {{phone}}",
+      "phoneDescEmpty": "Thêm số điện thoại",
+      "phoneLinkChange": "Đổi số điện thoại",
+      "phoneLinkAdd": "Thêm số điện thoại",
+
+      "passwordTitle": "Đổi mật khẩu",
+      "passwordDesc": "Giữ tài khoản an toàn",
+      "passwordLink": "Cập nhật mật khẩu"
+    },
+
+    "modal": {
+      "close": "Đóng",
+
+      "pwTitle": "Đổi mật khẩu",
+      "pwSub": "Dùng mật khẩu mạnh và không trùng nơi khác.",
+      "currentPw": "Mật khẩu hiện tại",
+      "newPw": "Mật khẩu mới",
+      "confirmPw": "Xác nhận mật khẩu mới",
+      "saving": "Đang lưu...",
+      "saveChanges": "Lưu thay đổi",
+
+      "emailTitle": "Cập nhật Email",
+      "emailSub": "Chúng tôi sẽ gửi OTP 6 số tới email mới để xác nhận.",
+      "newEmail": "Email mới",
+      "sendOtp": "Gửi OTP",
+      "sendOtpCooldown": "Gửi OTP ({{s}}s)",
+      "sending": "Đang gửi...",
+      "otpLabel": "OTP (6 số)",
+      "verifyUpdate": "Xác nhận & Cập nhật",
+      "verifying": "Đang xác nhận...",
+      "back": "Quay lại",
+      "resendOtp": "Gửi lại OTP",
+      "resendOtpCooldown": "Gửi lại OTP ({{s}}s)",
+
+      "phoneTitleUpdate": "Cập nhật SĐT",
+      "phoneTitleAdd": "Thêm SĐT",
+      "phoneSub": "Dùng 8–15 chữ số, có thể bắt đầu bằng “+”.",
+      "phoneLabel": "Số điện thoại"
+    },
+
+    "messages": {
+      "pwUpdated": "Đổi mật khẩu thành công",
+      "emailUpdated": "Cập nhật email thành công",
+      "phoneUpdated": "Cập nhật số điện thoại thành công"
+    },
+
+    "errors": {
+      "currentPwRequired": "Vui lòng nhập mật khẩu hiện tại",
+      "newPwRequired": "Vui lòng nhập mật khẩu mới",
+      "min6": "Tối thiểu 6 ký tự",
+      "confirmPwRequired": "Vui lòng xác nhận mật khẩu mới",
+      "pwMismatch": "Mật khẩu không khớp",
+
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Email không hợp lệ",
+      "emailSame": "Đây là email hiện tại của bạn",
+
+      "otpRequired": "Vui lòng nhập OTP",
+      "otp6": "OTP phải gồm 6 chữ số",
+
+      "phoneRequired": "Vui lòng nhập số điện thoại",
+      "phoneInvalid": "SĐT 8-15 chữ số, có thể bắt đầu bằng +"
+    }
+  },
+
+  
+  "home": {
+    "hero": {
+      "slides": {
+        "1": {
+          "title": "A SPECIAL EDITION",
+          "desc": "Simon Nessman xuất hiện như biểu tượng của sức hút nam tính tuyệt đối, người mẫu đại diện cho mùi hương của đêm tiệc xa hoa.Sương giá đóng băng khu rừng, màn đêm trải dài sự bí ẩn, và giữa không gian ấy, anh bước ra với ánh nhìn trầm lắng nhưng bùng cháy.Sự hiện diện của anh mang theo một hơi ấm bất ngờ, vừa kiêu hãnh vừa khiêu khích, không thể làm ngơ.",
+          "button": "SHOP NOW"
+        },
+        "5": {
+          "title": "LE MALE LE PARFUM",
+          "desc": "Hai vị khách đặc biệt xuất hiện trong đêm lạnh giá này. Được bao phủ bởi một lớp tartan lạnh giá, Le Male Elixir & Gaultier Divine năm nay biến thành phiên bản giới hạn Collector. Quý giá, hiếm có, và chỉ có sẵn trong thời gian lễ hội. Bạn sẽ mang theo ai trước khi quá muộn?",
+          "button": "KHÁM PHÁ NGAY"
+        },
+        "2": {
+          "title": "SCANDAL INTENSE",
+          "desc": "Không khí lạnh cắt, bữa tiệc đang bùng cháy, những cơ thể bùng nổ dưới lớp tartan. Tại đây mọi thứ đều bị phóng đại. Một mùi oải hương tinh khiết, sống động và quyến rũ. Rồi đến vani, cao quý và gợi cảm, như một làn gió ấm vào mùa đông ... Le Male Le Parfum xuất hiện.",
+          "button": "THỬ NGAY TẠI ĐÂY"
+        },
+        "4": {
+          "title": "LE MALE ELIXIR",
+          "desc": "Sương giá đóng băng khu rừng, màn đêm trải dài sự bí ẩn, và giữa lòng lễ hội xa hoa này, một hơi ấm bất ngờ trỗi dậy. Với khí chất cuốn hút, sức hút không thể nhầm lẫn, Le Male Elixir mang đến cho buổi tối sự hiện diện rực lửa, gợi cảm. Một đóa oải hương rực rỡ như chính chàng. Một đóa đậu tonka tỏa sáng, rồi đến nhựa benzoin, đậm đà, sâu lắng, gây nghiện, lan tỏa như một hơi thở rực lửa không chịu phai tàn.",
+          "button": "SHOP NOW"
+        },
+        "3": {
+          "title": "LA BELLE FLOWER EDITION",
+          "desc": "Năm nay, Gaultier mang đến dưới cây thông không chỉ là một loại nước hoa: mỗi tuần, một ưu đãi bất ngờ độc quyền đang chờ đón bạn. Nếu sự táo bạo khiến bạn cảm thấy hơi bối rối, thì những ưu đãi này sẽ không thể nào quên. Quá lớn, quá điên rồ, quá táo bạo? Tất nhiên, đó là Gaultier…",
+          "button": "TÌM HIỂU THÔI NÀO"
+        }
+      }
+    }
+  },
+  
+  "eau": {
+    "title": "EAU DE PARFUM",
+    "badge": "EXCLUSIVE",
+    "buyNow": "MUA NGAY",
+    "sizesLabel": "75ml | 125ml",
+    "alt": {
+      "product": "Gaultier Divine",
+      "productDetail": "Gaultier Divine Detail",
+      "visual": "Eau de Parfum visual"
+    },
+    "product": {
+      "name": "GAULTIER DIVINE",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "shortDesc": "Mùi hương hiện đại, tinh tế và đầy cuốn hút."
+    },
+    "desc": {
+      "line1": "Trở lại với chúng ta",
+      "line2": "Năm 2005, Jean Paul Gaultier tuyên bố sự gợi cảm của làn da là phổ quát và đó không phải là một ảo tưởng!Có cả một thế giới cực kỳ quyến rũ đang chờ bạn khám phá với chai nước hoa du lịch tiện dụng này. Tại nơi đầy cám dỗ này, hương thơm gỗ và thảo mộc của Eau de Toilette có sức hút mãnh liệt đối với các giác quan. Hãy để bản thân chìm đắm trong hương thơm tươi mát và nam tính tuyệt vời này, nơi mà hương trái cây không hề bị cấm đoán",
+      "line3": "",
+      "line4": "Thuở ban đầu, có khu vườn của Gaultier và người đàn ông nguyên thủy, Le Beau. ."
+    },
+    "errors": {
+      "checkoutFailed": "Không thể chuyển đến trang thanh toán"
+    }
+  },
+  
+  "feature": {
+    "badge": "BEST SELLER",
+    "buyNow": "MUA NGAY",
+    "sizesLabel": "75ml | 125ml",
+    "alt": {
+      "visual": "Feature visual",
+      "product": "Le Beau Le Parfum",
+      "productDetail": "Le Beau Le Parfum Detail"
+    },
+    "product": {
+      "name": "LE BEAU LE PARFUM",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "shortDesc": "Một lời kêu gọi cho các giác quan nổi dậy…"
+    },
+    "title": {
+      "line1": "LE BEAU LE PARFUM",
+      "line2": "EAU DE PARFUM",
+      "line3": "INTENSE"
+    },
+    "desc": {
+      "line1": "Một lời kêu gọi cho các giác quan nổi dậy…",
+      "line2": "Trong khu vườn của Gaultier, sự cám dỗ càng trở nên quyến rũ hơn với Le Beau Le Parfum, loại nước hoa mới đầy mãnh liệt. Để quyến rũ, mọi tội lỗi đều được cho phép. Không cần phải che giấu sau lớp vỏ xanh mướt của bao bì biểu tượng. Chỉ khoác lên mình chiếc lá sung vàng, chai nước hoa độc đáo này tự nhiên lộ diện,",
+      "line3": "Chai nước hoa màu nude. Thủy tinh nam tính. Từ màu đen sơn mài đến màu xanh lục trong suốt, Le Beau Le Parfum làm nổi bật hiệu ứng chuyển màu của thân chai mạnh mẽ, cũng như hương thơm của nó. Chỉ khoác lên mình chiếc lá sung vàng óng. Làm sao bạn có thể cưỡng lại được sự cám dỗ?"
+    },
+    "errors": {
+      "checkoutFailed": "Không thể chuyển đến trang thanh toán"
+    }
+  },
+  
+ "fragranceGrid": {
+  "title": "CÁI ĐẸP ĐANG CHỜ BẠN",
+  "sub": "KHÁM PHÁ NƯỚC HOA CỦA CHÚNG TÔI",
+  "badge": "MỚI",
+
+  "buyNow": "MUA NGAY",
+
+  "errors": {
+    "checkoutFailed": "Không thể chuyển đến trang thanh toán"
+  },
+
+  "items": {
+    "1": { "title": "SCANDAL INTENSE", "subtitle": "EAU DE PARFUM INTENSE" },
+    "2": { "title": "LE BEAU FLOWER EDITION", "subtitle": "EAU DE PARFUM" },
+    "3": { "title": "CLASIQUE", "subtitle": "EAU DE TOILETTE" }
+  }
+},
+
+  
+  "divinity": {
+    "title": "XÚC CẢM BẠN CHỌN LÀ GÌ?",
+    "p1": "Tại Jean Paul Gaultier, Gaultier Divine có thể trở thành bất cứ điều gì cố ấy muốn. Cô ấy thay đổi nước hoa như một lời khẳng định cá tính .",
+    "p2": "Ba khía cạnh. Ba loại cảm xúc. TẤT CẢ ĐỀU KHÔNG THỂ CƯỠNG LẠI.",
+    "p3": "Sự lựa chọn của bạn là gì? Tham gia trò chơi để tìm hiểu thêm nhé.",
+    "cta": "I’M READY",
+    "alt": "divinity"
+  },
+  
+  "gender": {
+    "cta": "KHÁM PHÁ",
+    "homme": {
+      "titleLine1": "NƯỚC HOA",
+      "titleLine2": "DÀNH CHO NAM"
+    },
+    "femme": {
+      "titleLine1": "NƯỚC HOA",
+      "titleLine2": "DÀNH CHO NỮ"
+    }
+  
+},
+
+  "footer": {
+    "signup": {
+      "title": "NGÀY SINH CỦA BẠN LÀ GÌ?",
+      "mandatory": "* thông tin bắt buộc",
+      "birthPlaceholder": "DD/MM/YYYY*",
+      "emailPlaceholder": "E-MAIL*",
+      "agreePrefix": "Tôi đồng ý với Chính sách quyền riêng tư trong",
+      "termsLink": "Điều khoản & điều kiện",
+      "requiredStar": "*",
+      "button": "ĐĂNG KÝ"
+    },
+    "contact": {
+      "title": "LIÊN HỆ",
+      "period1": {
+        "title": "TỪ THÁNG 2 ĐẾN THÁNG 10:",
+        "time": "THỨ HAI ĐẾN THỨ SÁU TỪ 10:00 ĐẾN 18:00 UTC/GMT +1."
+      },
+      "period2": {
+        "title": "TỪ THÁNG 11 ĐẾN THÁNG 1:",
+        "time": "THỨ HAI ĐẾN THỨ BẢY TỪ 10:00 ĐẾN 20:00 UTC/GMT +1."
+      },
+      "formText": "THÔNG QUA FORM LIÊN HỆ",
+      "here": "TẠI ĐÂY"
+    },
+    "help": {
+      "title": "HỖ TRỢ",
+      "accessibility": "TRỢ NĂNG",
+      "termsUse": "ĐIỀU KHOẢN & ĐIỀU KIỆN SỬ DỤNG"
+    },
+    "about": {
+      "title": "GIỚI THIỆU",
+      "aboutBrand": "VỀ THANH THIÊN",
+      "privacy": "CHÍNH SÁCH QUYỀN RIÊNG TƯ",
+      "cookies": "COOKIES",
+      "joinUs": "THAM GIA CÙNG CHÚNG TÔI",
+      "puig": "PUIG"
+    },
+    "bottom": {
+      "followUs": "THEO DÕI CHÚNG TÔI",
+      "signature": "THANH THIÊN",
+      "worldwide": "TOÀN CẦU"
+    }
+  },
+  
+  "buyPanel": {
+    "close": "Đóng",
+    "size": "Dung tích",
+    "quantity": "Số lượng",
+    "price": "Giá",
+    "total": "Tổng",
+    "processing": "Đang xử lý...",
+    "checkout": "Thanh toán",
+    "continue": "Tiếp tục xem"
+  },
+
+
+  "checkout": {
+    "quick": { "title": "Thanh toán nhanh" },
+    "standard": { "title": "Thanh toán tiêu chuẩn" },
+
+    "billing": {
+      "title": "Địa chỉ thanh toán",
+      "firstName": "Tên",
+      "lastName": "Họ",
+      "email": "Email liên hệ",
+      "country": "Quốc gia",
+      "address1": "Địa chỉ dòng 1",
+      "address2": "Địa chỉ dòng 2",
+      "city": "Thành phố / Quận",
+      "postcode": "Mã bưu chính",
+      "phone": "Số điện thoại liên hệ"
+    },
+
+    "countries": { "vietnam": "Việt Nam", "uk": "Vương quốc Anh" },
+
+    "delivery": {
+      "title": "Tùy chọn giao hàng",
+      "standard": {
+        "line": "Miễn phí - Giao tiêu chuẩn",
+        "sub": "(Dự kiến 2–5 ngày làm việc)"
+      },
+      "nextday": {
+        "line": "£12.00 - Giao ngày hôm sau",
+        "sub": "(Tối đa 1 ngày làm việc)"
+      }
+    },
+
+    "payment": {
+      "title": "Thanh toán",
+      "card": "Thẻ"
+    },
+
+    "empty": {
+      "title": "Giỏ hàng của bạn đang trống",
+      "sub": "Vui lòng thêm sản phẩm trước khi thanh toán.",
+      "backToCart": "Quay lại giỏ hàng",
+      "continueShopping": "Tiếp tục mua sắm",
+      "cartEmpty": "Giỏ hàng của bạn đang trống"
+    },
+
+    "serverErrors": { "title": "Vui lòng sửa:" },
+
+    "submit": {
+      "empty": "Thêm sản phẩm để thanh toán",
+      "processing": "Đang xử lý...",
+      "payNow": "Thanh toán an toàn ngay"
+    },
+
+    "summary": {
+      "title": "Tóm tắt đơn hàng",
+      "size": "Dung tích",
+      "qty": "Số lượng"
+    },
+
+    "totals": {
+      "itemsTotal": "Tổng sản phẩm",
+      "shipping": "Phí vận chuyển",
+      "free": "Miễn phí",
+      "total": "Tổng cộng"
+    },
+
+    "errors": {
+      "firstNameRequired": "Vui lòng nhập tên",
+      "lastNameRequired": "Vui lòng nhập họ",
+      "emailRequired": "Vui lòng nhập email",
+      "address1Required": "Vui lòng nhập địa chỉ dòng 1",
+      "cityRequired": "Vui lòng nhập thành phố",
+      "phoneRequired": "Vui lòng nhập số điện thoại",
+      "emailInvalid": "Email không hợp lệ",
+      "phoneInvalid": "Số điện thoại phải từ 8–15 chữ số"
+    },
+
+    "alerts": {
+      "loginFirst": "Vui lòng đăng nhập trước",
+      "checkoutFailed": "Thanh toán thất bại"
+    }
+  }
+  ,
+  "cart": {
+    "title": "Giỏ hàng",
+    "itemsCount": "{{count}} sản phẩm",
+    "empty": "Giỏ hàng của bạn đang trống.",
+    "continueShopping": "Tiếp tục mua sắm",
+    "defaultSize": "Dung tích mặc định",
+    "remove": "Xoá",
+    "each": "mỗi sản phẩm",
+    "clear": "Xoá toàn bộ giỏ",
+    "checkout": "Thanh toán",
+    "signInToCheckout": "Đăng nhập để thanh toán",
+    "qty": {
+      "increase": "Tăng số lượng",
+      "decrease": "Giảm số lượng"
+    },
+    "summary": {
+      "title": "Tóm tắt đơn hàng",
+      "items": "Số lượng",
+      "subtotal": "Tạm tính",
+      "shipping": "Vận chuyển",
+      "free": "Miễn phí",
+      "total": "Tổng cộng"
+    }
+  }
+  ,
+  "productDetail": {
+    "notFound": "Không tìm thấy sản phẩm",
+    "size": "Dung tích",
+    "group": "Nhóm hương",
+    "longevity": "Độ lưu hương",
+    "buyNow": "MUA NGAY",
+    "addToWishlist": "THÊM VÀO YÊU THÍCH",
+    "detailsTitle": "Chi tiết sản phẩm"
+  },
+
+  
+  "products": {
+    "gaultierDivine": {
+      "name": "GAULTIER DIVINE",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "badge": "BÁN CHẠY",
+      "group": "Floral / Woody",
+      "longevity": "6–8h",
+      "shortDesc": "Gaultier Divine là biểu tượng của sự gợi cảm và quyền lực. Một mùi hương hiện đại, tinh tế và đầy cuốn hút.",
+      "details": [
+        "Hương đầu: Floral / Fresh",
+        "Hương giữa: White flowers",
+        "Hương cuối: Woody / Musky"
+      ]
+    },
+
+    "leBeauLeParfum": {
+      "name": "LE BEAU LE PARFUM",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "badge": "BÁN CHẠY",
+      "group": "Aromatic / Woody",
+      "longevity": "6–8h",
+      "shortDesc": "Le Beau Le Parfum mở ra cánh cổng dẫn vào khu vườn tươi tốt của Jean Paul Gaultier. Một mùi hương mãnh liệt, gợi cảm và đầy cuốn hút.",
+      "details": [
+        "Hương đầu: Citrus / Fresh notes",
+        "Hương giữa: Spicy / Aromatic",
+        "Hương cuối: Woody / Amber"
+      ]
+    }
+  },
+  
+  "header": {
+    "top": {
+      "text": "Xem các ưu đãi Rewards độc quyền của bạn trên ứng dụng –",
+      "link": "Xem ngay"
+    },
+    "location": {
+      "country": "Việt Nam"
+    },
+    "hello": "Xin chào",
+    "nav": {
+      "designers": "Nhà thiết kế",
+      "newIn": "Hàng mới",
+      "women": "Nữ",
+      "men": "Nam",
+      "beauty": "Làm đẹp",
+      "jewellery": "Trang sức & Đồng hồ",
+      "kids": "Trẻ em",
+      "home": "Nhà cửa & Nội thất",
+      "food": "Ẩm thực & Rượu vang",
+      "gifts": "Quà tặng",
+      "stores": "Hệ thống cửa hàng"
+    }
+  },
+  
+ 
+  "profile1": {
+    "store": {
+      "title": "Cửa hàng",
+      "visit": "Tìm cửa hàng",
+      "guide": "Hướng dẫn mua sắm",
+      "restaurants": "Nhà hàng",
+      "events": "Sự kiện"
+    },
+
+    "online": {
+      "title": "Mua sắm trực tuyến",
+      "delivery": "Giao hàng",
+      "returns": "Đổi trả",
+      "track": "Theo dõi đơn hàng",
+      "returnOrder": "Hoàn trả đơn hàng",
+      "hampers": "Bộ quà tặng",
+      "app": "Ứng dụng di động"
+    },
+
+    "service": {
+      "title": "Dịch vụ khách hàng",
+      "rewards": "Chương trình khách hàng thân thiết",
+      "partnership": "Hợp tác",
+      "faq": "Câu hỏi thường gặp",
+      "contact": "Liên hệ",
+      "recalls": "Thu hồi sản phẩm",
+      "cookies": "Chính sách Cookie"
+    },
+
+    "about": {
+      "title": "Về tài khoản",
+      "group": "Về ThanhThien",
+      "responsibility": "Trách nhiệm xã hội",
+      "careers": "Cơ hội nghề nghiệp",
+      "press": "Báo chí",
+      "governance": "Quản trị doanh nghiệp"
+    },
+
+    "follow": "Theo dõi chúng tôi",
+
+    "legal": {
+      "accessibility": "Khả năng truy cập",
+      "terms": "Điều khoản sử dụng",
+      "privacy": "Chính sách bảo mật"
+    },
+
+    "rights": "Mọi quyền được bảo lưu"
+  },
+  
+  "chat": {
+    "button": "Chat",
+    "title": "Tư vấn nước hoa",
+    "subtitle": "Chỉ trả lời về sản phẩm & chính sách của shop",
+    "welcome": "Chào bạn! Bạn muốn hỏi về sản phẩm, giá theo dung tích, ship/đổi trả hay thanh toán?",
+    "placeholder": "Hỏi: giá 75ml? ship? đổi trả?...",
+    "send": "Gửi",
+    "loading": "...",
+    "notUnderstand": "Mình chưa hiểu lắm, bạn hỏi lại giúp mình nhé.",
+    "error": "Có lỗi khi kết nối chat. Bạn thử lại giúp mình nhé."
+  }
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

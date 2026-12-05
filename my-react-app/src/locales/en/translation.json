@@ -1,0 +1,558 @@
+{
+  "nav": {
+    "fragrances": "FRAGRANCES",
+    "happyHolidays": "HAPPY HOLYDAYS",
+    "fragranceUniverse": "FRAGRANCE UNIVERSE",
+    "fashion": "FASHION",
+    "finder": "RECOMMENDATION",
+    "admin": "ADMIN"
+  },
+  
+  "auth": {
+    "signIn": "SIGN IN",
+    "signUp": "SIGN UP",
+    "logout": "LOG OUT",
+
+    "signinPage": {
+      "subtitle": "Welcome back. Please enter your details.",
+      "email": "Email",
+      "password": "Password",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "error": "Sign in failed"
+    },
+    "signupPage": {
+      "subtitle": "Create your account in just a minute.",
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "submitting": "Creating...",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "error": "Sign up failed"
+    }
+  }
+,
+
+  "aria": {
+    "cart": "Cart",
+    "profile": "Profile",
+    "contact": "Contact",
+    "locator": "Store locator",
+    "search": "Search"
+  },
+  "lang": {
+    "en": "EN",
+    "vi": "VI"
+  }
+    ,
+  "profile": {
+    "tier": "GREEN TIER",
+    "hello": "Hello, {{name}}",
+    "points": "Points",
+    "redeemable": "Redeemable Value",
+    "yourAccount": "YOUR ACCOUNT",
+
+    "cards": {
+      "ordersTitle": "Online Orders & Returns",
+      "ordersDesc": "View and track your online orders and returns",
+      "ordersLink": "View your online orders and returns",
+
+      "commTitle": "Communication Preferences",
+      "commDesc": "Stay up to date with the latest information from Harrods",
+      "commLink": "Manage Communication Preferences",
+
+      "addressTitle": "Manage Address",
+      "addressDesc": "Add your address",
+      "addressLink": "Manage Addresses",
+
+      "emailTitle": "Update Email",
+      "emailDesc": "Current: {{email}}",
+      "emailLink": "Change email with OTP",
+
+      "phoneTitle": "Update Contact Number",
+      "phoneDescCurrent": "Current: {{phone}}",
+      "phoneDescEmpty": "Add your phone number",
+      "phoneLinkChange": "Change phone number",
+      "phoneLinkAdd": "Add phone number",
+
+      "passwordTitle": "Update Password",
+      "passwordDesc": "Keep your account secure",
+      "passwordLink": "Update Password"
+    },
+
+    "modal": {
+      "close": "Close",
+
+      "pwTitle": "Update Password",
+      "pwSub": "Use a strong password you don’t use elsewhere.",
+      "currentPw": "Current password",
+      "newPw": "New password",
+      "confirmPw": "Confirm new password",
+      "saving": "Saving...",
+      "saveChanges": "Save changes",
+
+      "emailTitle": "Update Email",
+      "emailSub": "We’ll send a 6-digit OTP to your new email to confirm the change.",
+      "newEmail": "New email address",
+      "sendOtp": "Send OTP",
+      "sendOtpCooldown": "Send OTP ({{s}}s)",
+      "sending": "Sending...",
+      "otpLabel": "OTP (6 digits)",
+      "verifyUpdate": "Verify & Update",
+      "verifying": "Verifying...",
+      "back": "Back",
+      "resendOtp": "Resend OTP",
+      "resendOtpCooldown": "Resend OTP ({{s}}s)",
+
+      "phoneTitleUpdate": "Update Phone Number",
+      "phoneTitleAdd": "Add Phone Number",
+      "phoneSub": "Use 8–15 digits, optional leading “+”.",
+      "phoneLabel": "Phone number"
+    },
+
+    "messages": {
+      "pwUpdated": "Password updated successfully",
+      "emailUpdated": "Email updated successfully",
+      "phoneUpdated": "Phone updated successfully"
+    },
+
+    "errors": {
+      "currentPwRequired": "Current password is required",
+      "newPwRequired": "New password is required",
+      "min6": "Min 6 characters",
+      "confirmPwRequired": "Please confirm new password",
+      "pwMismatch": "Passwords do not match",
+
+      "emailRequired": "Email is required",
+      "emailInvalid": "Email is not valid",
+      "emailSame": "This is your current email",
+
+      "otpRequired": "OTP is required",
+      "otp6": "OTP must be 6 digits",
+
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Phone must be 8-15 digits, optional leading +"
+    }
+  },
+  "home": {
+    "hero": {
+      "slides": {
+        "1": { "title": "A SPECIAL EDITION", "desc": "Simon Nessman appears as the ultimate symbol of masculine allure, the face of a fragrance born from nights of lavish celebration. Frost freezes the forest, darkness stretches into mystery, and within that space, he steps forward—his gaze calm yet ignited from within. His presence carries an unexpected warmth, both proud and provocative, impossible to ignore.", "button": "SHOP NOW" },
+        "5": { "title": "LE MALE LE PARFUM", "desc": "Two special guests appear in this cold night. Wrapped in a cold tartan, Le Male Elixir & Gaultier Divine this year becomes a limited Collector's Edition. Valuable, rare, and only available during the holiday season. Who will you take with you before it's too late?", "button": "DISCOVER NOW" },
+        "2": { "title": "SCANDAL INTENSE", "desc": "Cold air cuts through, a party is burning, bodies explode under the tartan. Here everything is exaggerated. A pure, vibrant and seductive patchouli scent. Then vanilla, noble and sensual, like a warm breeze in winter Le Male Le Parfum appears.", "button": "TRY NOW" },
+        "4": { "title": "LE MALE ELIXIR", "desc": "Frost freezes the forest, darkness stretches into mystery, and within that space, an unexpected warmth rises. With its captivating presence and unmistakable allure, Le Male Elixir brings a fiery presence to the night—seductive and powerful. A radiant patchouli like the man himself. A glowing tonka bean then benzoin resin—rich and deep, addictive and unforgettable.", "button": "SHOP NOW" },
+        "3": { "title": "LA BELLE FLOWER EDITION", "desc": "This year, Gaultier brings not just a fragrance but a weekly exclusive offer waiting for you. If boldness makes you feel slightly overwhelmed, these offers are impossible to forget. Too big? Too wild? Too bold? Of course that's Gaultier", "button": "LEARN MORE" }
+      }
+    }
+  },
+  
+  "eau": {
+    "title": "EAU DE PARFUM",
+    "badge": "EXCLUSIVE",
+    "buyNow": "BUY NOW",
+    "sizesLabel": "75ml | 125ml",
+    "alt": {
+      "product": "Gaultier Divine",
+      "productDetail": "Gaultier Divine Detail",
+      "visual": "Eau de Parfum visual"
+    },
+    "product": {
+      "name": "GAULTIER DIVINE",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "shortDesc": "A modern, refined, and captivating scent."
+    },
+    "desc": {
+      "line1": "Back with us",
+      "line2": "In 2005, Jean Paul Gaultier declared that the sensuality of skin is universal—and not an illusion. A highly seductive world awaits you with this convenient travel spray. In this place of temptation, the woody and aromatic scent of Eau de Toilette powerfully attracts the senses. Let yourself dive into this fresh and wonderfully masculine fragrance, where fruity notes are never forbidden.",
+      "line3": "",
+      "line4": "In the beginning, there was Gaultier’s garden and the primal man, Le Beau."
+    },
+    "errors": {
+      "checkoutFailed": "Go to checkout failed"
+    }
+  },
+  
+  "feature": {
+    "badge": "BEST SELLER",
+    "buyNow": "BUY NOW",
+    "sizesLabel": "75ml | 125ml",
+    "alt": {
+      "visual": "Feature visual",
+      "product": "Le Beau Le Parfum",
+      "productDetail": "Le Beau Le Parfum detail"
+    },
+    "product": {
+      "name": "LE BEAU LE PARFUM",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "shortDesc": "A call for the senses to revolt…"
+    },
+    "title": {
+      "line1": "LE BEAU LE PARFUM",
+      "line2": "EAU DE PARFUM",
+      "line3": "INTENSE"
+    },
+    "desc": {
+      "line1": "A call for the senses to revolt…",
+      "line2": "In Gaultier’s garden, temptation becomes even more irresistible with Le Beau Le Parfum, a new and intensely sensual fragrance. To seduce, every sin is allowed. No need to hide behind lush green packaging. Wearing only a golden fig leaf, this unique bottle reveals itself naturally,",
+      "line3": "A nude-colored bottle. Masculine glass. From lacquered black to transparent green, Le Beau Le Parfum highlights a powerful gradient effect on the torso—just like its scent. Wearing only a gleaming golden fig leaf. How could you resist temptation?"
+    },
+    "errors": {
+      "checkoutFailed": "Go to checkout failed"
+    }
+  },
+  
+  "fragranceGrid": {
+  "title": "THAT’S NOT OVER",
+  "sub": "DISCOVER OUR FRAGRANCES",
+  "badge": "NEW",
+
+  "buyNow": "BUY NOW",
+
+  "errors": {
+    "checkoutFailed": "Go to checkout failed"
+  },
+
+ "items": {
+    "1": { "title": "SCANDAL INTENSE", "subtitle": "EAU DE PARFUM INTENSE" },
+    "2": { "title": "LE BEAU FLOWER EDITION", "subtitle": "EAU DE PARFUM" },
+    "3": { "title": "CLASIQUE", "subtitle": "EAU DE TOILETTE" }
+  }
+}
+,
+  
+  "divinity": {
+    "title": "WHICH SIDE OF YOU WILL YOU CHOOSE?",
+    "p1": "At Jean Paul Gaultier, Gaultier Divine can be anything she wants. She switches fragrances as a bold statement of personality.",
+    "p2": "Three facets. Three emotions. ALL IMPOSSIBLE TO RESIST.",
+    "p3": "What will you choose? Join the game to discover more.",
+    "cta": "I’M READY",
+    "alt": "divinity"
+  },
+  
+  "gender": {
+    "cta": "DISCOVER",
+    "homme": {
+      "titleLine1": "FRAGRANCE",
+      "titleLine2": "FOR MEN"
+    },
+    "femme": {
+      "titleLine1": "FRAGRANCE",
+      "titleLine2": "FOR WOMEN"
+    }
+  },
+  
+  "footer": {
+    "signup": {
+      "title": "WHAT IS YOUR DATE OF BIRTH?",
+      "mandatory": "* mandatory information",
+      "birthPlaceholder": "DD/MM/YYYY*",
+      "emailPlaceholder": "E-MAIL*",
+      "agreePrefix": "I agree to the Privacy Policy available in the",
+      "termsLink": "Terms and conditions",
+      "requiredStar": "*",
+      "button": "SIGN UP"
+    },
+    "contact": {
+      "title": "CONTACT US",
+      "period1": {
+        "title": "FROM FEBRUARY TO OCTOBER:",
+        "time": "MONDAY TO FRIDAY FROM 10AM TO 6PM UTC/GMT +1."
+      },
+      "period2": {
+        "title": "FROM NOVEMBER TO JANUARY:",
+        "time": "MONDAY TO SATURDAY FROM 10AM TO 8PM UTC/GMT +1."
+      },
+      "formText": "VIA OUR CONTACT FORM",
+      "here": "HERE"
+    },
+    "help": {
+      "title": "HELP",
+      "accessibility": "ACCESSIBILITY",
+      "termsUse": "TERMS & CONDITIONS OF USE"
+    },
+    "about": {
+      "title": "ABOUT",
+      "aboutBrand": "ABOUT THANH THIÊN",
+      "privacy": "PRIVACY POLICY",
+      "cookies": "COOKIES",
+      "joinUs": "JOIN US",
+      "puig": "PUIG"
+    },
+    "bottom": {
+      "followUs": "FOLLOW US",
+      "signature": "THANH THIÊN",
+      "worldwide": "WORLDWIDE"
+    }
+    
+  },
+  
+  "buyPanel": {
+    "close": "Close",
+    "size": "Size",
+    "quantity": "Quantity",
+    "price": "Price",
+    "total": "Total",
+    "processing": "Processing...",
+    "checkout": "Checkout",
+    "continue": "Continue browsing"
+  },
+  
+  "checkout": {
+    "quick": { "title": "Quick Checkout" },
+    "standard": { "title": "Standard Checkout" },
+
+    "billing": {
+      "title": "Billing Address",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Contact Email Address",
+      "country": "Country",
+      "address1": "Address Line 1",
+      "address2": "Address Line 2",
+      "city": "City / Suburb",
+      "postcode": "Postcode",
+      "phone": "Contact Phone Number"
+    },
+
+    "countries": { "vietnam": "Vietnam", "uk": "United Kingdom" },
+
+    "delivery": {
+      "title": "Delivery Options",
+      "standard": {
+        "line": "Free - Standard Delivery",
+        "sub": "(Estimated delivery 2–5 business days)"
+      },
+      "nextday": {
+        "line": "£12.00 - Next Day Delivery",
+        "sub": "(Up to 1 business day)"
+      }
+    },
+
+    "payment": {
+      "title": "Payment",
+      "card": "Card"
+    },
+
+    "empty": {
+      "title": "Your cart is empty",
+      "sub": "Please add products before checkout.",
+      "backToCart": "Back to cart",
+      "continueShopping": "Continue shopping",
+      "cartEmpty": "Your cart is empty"
+    },
+
+    "serverErrors": { "title": "Please fix:" },
+
+    "submit": {
+      "empty": "Add items to checkout",
+      "processing": "Processing...",
+      "payNow": "Pay Securely Now"
+    },
+
+    "summary": {
+      "title": "Order Summary",
+      "size": "Size",
+      "qty": "Qty"
+    },
+
+    "totals": {
+      "itemsTotal": "Items total",
+      "shipping": "Shipping",
+      "free": "Free",
+      "total": "Total"
+    },
+
+    "errors": {
+      "firstNameRequired": "First name is required",
+      "lastNameRequired": "Last name is required",
+      "emailRequired": "Email is required",
+      "address1Required": "Address line 1 is required",
+      "cityRequired": "City is required",
+      "phoneRequired": "Phone is required",
+      "emailInvalid": "Email is not valid",
+      "phoneInvalid": "Phone must be 8–15 digits"
+    },
+
+    "alerts": {
+      "loginFirst": "Please login first",
+      "checkoutFailed": "Checkout failed"
+    }
+  },
+  
+  "cart": {
+    "title": "Shopping Bag",
+    "itemsCount": "{{count}} item(s)",
+    "empty": "Your bag is empty.",
+    "continueShopping": "Continue shopping",
+    "defaultSize": "Default size",
+    "remove": "Remove",
+    "each": "each",
+    "clear": "Clear bag",
+    "checkout": "Checkout",
+    "signInToCheckout": "Sign in to checkout",
+    "qty": {
+      "increase": "Increase quantity",
+      "decrease": "Decrease quantity"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "items": "Items",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "free": "Free",
+      "total": "Total"
+    }
+  
+},
+
+  "productDetail": {
+    "notFound": "Product not found",
+    "size": "Size",
+    "group": "Fragrance family",
+    "longevity": "Longevity",
+    "buyNow": "BUY NOW",
+    "addToWishlist": "ADD TO WISHLIST",
+    "detailsTitle": "Product details"
+  },
+
+  
+  "products": {
+    "gaultierDivine": {
+      "name": "GAULTIER DIVINE",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "badge": "BEST SELLER",
+      "group": "Floral / Woody",
+      "longevity": "6–8h",
+      "shortDesc": "Gaultier Divine is a symbol of sensuality and power. A modern, refined, and captivating fragrance.",
+      "details": [
+        "Top notes: Floral / Fresh",
+        "Heart notes: White flowers",
+        "Base notes: Woody / Musky"
+      ]
+    },
+    "leBeauLeParfum": {
+      "name": "LE BEAU LE PARFUM",
+      "subtitle": "EAU DE PARFUM INTENSE",
+      "badge": "BEST SELLER",
+      "group": "Aromatic / Woody",
+      "longevity": "6–8h",
+      "shortDesc": "Le Beau Le Parfum opens the gate to Jean Paul Gaultier’s lush garden. An intense, sensual, and captivating fragrance for standout moments.",
+      "details": [
+        "Top notes: Citrus / Fresh notes",
+        "Heart notes: Spicy / Aromatic",
+        "Base notes: Woody / Amber"
+      ]
+    }
+  
+},
+
+  "header": {
+    "top": {
+      "text": "View your exclusive Rewards offers in the app –",
+      "link": "Click here"
+    },
+    "location": {
+      "country": "Viet Nam"
+    },
+    "hello": "Hello",
+    "nav": {
+      "designers": "Designers",
+      "newIn": "New In",
+      "women": "Women",
+      "men": "Men",
+      "beauty": "Beauty",
+      "jewellery": "Jewellery & Watches",
+      "kids": "Kids",
+      "home": "Home & Furniture",
+      "food": "Food & Wine",
+      "gifts": "Gifts",
+      "stores": "Visit Our Stores"
+    }
+  
+},
+
+ 
+ 
+  "profile1": {
+    "store": {
+      "title": "The Store",
+      "visit": "Plan Your Visit",
+      "guide": "Store Guide",
+      "restaurants": "Restaurants",
+      "events": "News & Events"
+    },
+
+    "online": {
+      "title": "Shopping Online",
+      "delivery": "Delivery",
+      "returns": "Returns & Refunds",
+      "track": "Track Your Order",
+      "returnOrder": "Return Your Order",
+      "hampers": "Hampers",
+      "app": "ThanhThien App"
+    },
+
+    "service": {
+      "title": "Customer Service",
+      "rewards": "ThanhThien Rewards",
+      "partnership": "Partnership Offers",
+      "faq": "FAQs",
+      "contact": "Contact Us",
+      "recalls": "Recalls",
+      "cookies": "Cookie Policy"
+    },
+
+    "about": {
+      "title": "About Your Account",
+      "group": "ThanhThien Group",
+      "responsibility": "Corporate Responsibility",
+      "careers": "Careers",
+      "press": "Press",
+      "governance": "Governance"
+    },
+
+    "follow": "Follow Us",
+
+    "legal": {
+      "accessibility": "Accessibility",
+      "terms": "Terms & Conditions",
+      "privacy": "Security & Privacy Policy"
+    },
+
+    "rights": "All Rights Reserved"
+  },
+  
+  "chat": {
+    "button": "Chat",
+    "title": "Perfume Consultation",
+    "subtitle": "Only answers about products & store policies",
+    "welcome": "Hi! Would you like to ask about products, sizes, shipping, returns, or payment?",
+    "placeholder": "Ask: price for 75ml? shipping? returns?...",
+    "send": "Send",
+    "loading": "...",
+    "notUnderstand": "Sorry, I didn’t quite understand. Could you please ask again?",
+    "error": "There was a connection error. Please try again."
+  }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

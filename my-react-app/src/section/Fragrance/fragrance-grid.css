@@ -1,0 +1,321 @@
+.fragrance-section {
+  padding: 0px 32px 5px; 
+  /* top | left-right | bottom */
+}
+
+/* TITLE */
+.fragrance-title {
+  font-size: clamp(64px, 10vw, 140px);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.fragrance-sub {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 80px;
+}
+
+/* GRID */
+.fragrance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* CARD */
+.fragrance-card {
+  position: relative;
+  height: 520px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.fragrance-card:hover img {
+  transform: translateX(-50%) !important;
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+
+  font-size: 10px;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 3px 6px;
+}
+/* TEXT OVERLAY */
+.card-text {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-text h3 {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.card-text p {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* TEXT COLOR MODES */
+.text-light {
+  color: #fff;
+}
+
+.text-dark {
+  color: #000;
+}
+
+/* đảm bảo chữ nổi trên ảnh */
+.fragrance-card img {
+  z-index: 1;
+}
+
+.card-text,
+.badge {
+  z-index: 2;
+}
+/* fix z-index cho img */
+.fragrance-card img { position: relative; }
+
+/* card link reset */
+.fragrance-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* badge theo mode */
+.fragrance-card.text-dark .badge{
+  border-color:#000;
+  color:#000;
+}
+
+/* footer buy now (hiện khi hover) */
+.card-footer{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:10px;
+
+  opacity:0;
+  transform: translateY(8px);
+  transition: all 0.25s ease;
+}
+
+.fragrance-card:hover .card-footer{
+  opacity:1;
+  transform: translateY(0);
+}
+
+.card-footer .sizes{
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+/* button style tối giản */
+.buy-btn{
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.buy-btn:hover{
+  transform: translateY(-1px);
+}
+.fragrance-card img { position: relative; }
+
+.fragrance-card.text-dark .badge {
+  border-color: #000;
+  color: #000;
+}
+
+.fragrance-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.fragrance-card {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+}
+
+/* 2 layer giống EauDeParfum */
+.fg-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.3s ease;
+}
+
+.fg-layer img {
+  position: absolute;
+  bottom: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 75%;
+  width: auto;
+  object-fit: contain;
+  transition: none;
+}
+
+/* default visible */
+.fg-layer--default { opacity: 1; z-index: 1; }
+.fg-layer--hover   { opacity: 0; z-index: 2; }
+
+/* hover trigger */
+.fragrance-card:hover .fg-layer--default { opacity: 0; }
+.fragrance-card:hover .fg-layer--hover { opacity: 1; }
+
+/* text overlay */
+.fg-text {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  right: 24px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fg-text h3 {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.fg-text p {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* footer row: sizes + button */
+.fg-footer{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.buy-btn{
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  padding: 7px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.buy-btn:hover{
+  background: #fff;
+  color: #000;
+}
+
+/* badge */
+.badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 10px;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 3px 6px;
+  z-index: 4;
+}
+
+/* light/dark */
+.text-light { color: #fff; }
+.text-dark { color: #000; }
+
+.fragrance-card.text-dark .badge{
+  border-color:#000;
+  color:#000;
+}
+/* Bao bọc toàn bộ khu vực trượt */
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 1300px; /* Độ rộng tối đa để chứa cả 3 sản phẩm và mũi tên */
+  margin: 0 auto;
+  gap: 20px;
+}
+
+/* Kiểu dáng chung cho nút mũi tên */
+.carousel-arrow {
+  background-color: rgba(0, 0, 0, 0.05);
+  border: none;
+  font-size: 24px;
+  color: #333;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.carousel-arrow:hover {
+  background-color: #2c3e50;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* Hiệu ứng mờ dần (Fade In) mỗi khi chuyển trang */
+.fade-in-animation {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive: Ẩn mũi tên trên màn hình điện thoại (vuốt tay tốt hơn) hoặc chỉnh nhỏ lại */
+@media (max-width: 768px) {
+  .carousel-arrow {
+    display: none;
+  }
+}
+/* Ép khung chứa 3 sản phẩm giãn to hết cỡ để đẩy 2 mũi tên ra 2 rìa màn hình */
+.carousel-wrapper .fragrance-grid {
+  flex: 1;
+  width: 100%;
+  min-height: 400px;
+}
+
+/* Đảm bảo các thẻ sản phẩm bên trong không bị méo */
+.carousel-wrapper .fragrance-card {
+  width: 100%;
+}

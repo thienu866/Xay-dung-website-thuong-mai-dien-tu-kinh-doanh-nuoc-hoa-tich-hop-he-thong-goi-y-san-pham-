@@ -1,0 +1,49 @@
+.divinity-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 120px 32px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* LEFT */
+.divinity-left h2 {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.divinity-left p {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+
+/* BUTTON */
+.divinity-btn {
+  margin-top: 24px;
+  padding: 14px 28px;
+
+  background: #000;
+  color: #fff;
+  border: none;
+
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.divinity-btn:hover {
+  opacity: 0.85;
+}
+
+/* RIGHT IMAGE */
+.divinity-right img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

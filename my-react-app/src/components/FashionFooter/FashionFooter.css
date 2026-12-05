@@ -1,0 +1,83 @@
+.fashion-footer {
+  background: #f6f6f4;
+  padding: 80px 48px 40px;
+  font-size: 13px;
+  color: #000;
+}
+
+/* NEWSLETTER */
+.fashion-footer-newsletter {
+  max-width: 420px;
+  margin-bottom: 64px;
+}
+
+.fashion-footer-newsletter h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.fashion-footer-newsletter input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #000;
+  background: transparent;
+  font-size: 13px;
+}
+
+/* COLUMNS */
+.fashion-footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  margin-bottom: 64px;
+}
+
+.fashion-footer-columns h5 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.fashion-footer-columns a {
+  display: block;
+  color: #000;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.fashion-footer-columns a:hover {
+  text-decoration: underline;
+}
+
+/* LAST VIEW */
+.last-view {
+  display: flex;
+  gap: 8px;
+}
+
+.last-view img {
+  width: 48px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* BOTTOM */
+.fashion-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #ddd;
+  padding-top: 24px;
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #000;
+  text-decoration: none;
+}

@@ -1,0 +1,151 @@
+.pfooter{
+  background: #142a1f; /* xanh đậm */
+  color: rgba(255,255,255,0.86);
+  padding: 58px 0 30px;
+}
+
+.pfooter-inner{
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.pfooter-logo{
+  text-align: center;
+  font-size: 48px;
+  letter-spacing: 0.02em;
+  color: rgba(203, 170, 108, 0.9); /* vàng */
+  margin-bottom: 34px;
+  font-family: cursive; /* bạn có thể thay font khác */
+}
+
+.pfooter-grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 42px;
+  margin-top: 10px;
+}
+
+.pfooter-title{
+  color: rgba(255,255,255,0.92);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.pfooter-link{
+  display: block;
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  padding: 9px 0;
+  font-size: 14px;
+}
+
+.pfooter-link:hover{
+  color: rgba(255,255,255,0.92);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pfooter-divider{
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+  margin: 34px 0 18px;
+}
+
+.pfooter-bottom{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pfooter-payments{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pay{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.88);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.pfooter-follow{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.follow-label{
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  margin-right: 8px;
+  color: rgba(255,255,255,0.92);
+}
+
+.social{
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.9);
+  font-size: 14px;
+}
+
+.social:hover{
+  background: rgba(255,255,255,0.18);
+}
+
+.pfooter-legal{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  color: rgba(255,255,255,0.68);
+  font-size: 13px;
+}
+
+.pfooter-legal-links{
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pfooter-legal a{
+  color: rgba(255,255,255,0.68);
+  text-decoration: none;
+}
+
+.pfooter-legal a:hover{
+  color: rgba(255,255,255,0.9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .pfooter-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px){
+  .pfooter-inner{ width: calc(100% - 32px); }
+  .pfooter-grid{ grid-template-columns: 1fr; }
+  .pfooter-logo{ font-size: 40px; }
+}

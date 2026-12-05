@@ -1,0 +1,5 @@
+.fashion-page {
+  background: #f6f6f4 ;      /* nền xám toàn trang */
+  min-height: 100vh;
+  padding-top: 32px;        /* cách header */
+}
