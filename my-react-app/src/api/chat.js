@@ -1,7 +1,14 @@
 import axios from "axios";
 
-const CHAT_API_URL =
-  import.meta.env.VITE_CHAT_API_URL || "http://localhost:5000/api/chat";
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const CHAT_API_URL = (
+  import.meta.env.VITE_CHAT_API_URL || `${API_BASE}/api/chat`
+).replace(/\/+$/, "");
 
 export async function sendChat(message) {
   const { data } = await axios.post(
