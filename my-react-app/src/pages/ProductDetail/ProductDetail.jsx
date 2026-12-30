@@ -11,7 +11,11 @@ import BuyPanel from "../../components/BuyPanel/BuyPanel";
 import { getCart, saveCart } from "../../api/cart";
 import "./productDetail.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
 
 // ✅ background theo từng product
 const BG_BY_ID = {
