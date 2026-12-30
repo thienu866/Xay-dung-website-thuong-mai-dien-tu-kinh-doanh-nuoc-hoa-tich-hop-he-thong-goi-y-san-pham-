@@ -3,6 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import "./ProductFinder.css";
 
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+
 export default function ProductFinder() {
   const navigate = useNavigate();
   const { isAuthenticated, token, setUser } = useAuth();
@@ -31,9 +37,8 @@ export default function ProductFinder() {
   const fetchResults = async (finalAnswers) => {
     setLoading(true);
     try {
-      // Build query string (VD: ?gender=Nam&occasion=Dạ tiệc&longevity=Lâu phai)
       const query = new URLSearchParams(finalAnswers).toString();
-      const res = await fetch(`http://localhost:5000/api/products?${query}`);
+      const res = await fetch(`${API_BASE}/api/products?${query}`);
       const data = await res.json();
       setResults(data.items || []);
     } catch (error) {
@@ -42,19 +47,20 @@ export default function ProductFinder() {
       setLoading(false);
     }
   };
+
   const saveScentProfile = async (finalAnswers) => {
     if (!isAuthenticated || !token) return; // Khách chưa đăng nhập thì bỏ qua
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/scent-profile", {
+      const res = await fetch(`${API_BASE}/api/auth/scent-profile`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}` // Gửi chìa khóa xác thực
+          "Authorization": `Bearer ${token}`, // Gửi chìa khóa xác thực
         },
-        body: JSON.stringify(finalAnswers)
+        body: JSON.stringify(finalAnswers),
       });
-      
+
       if (res.ok) {
         const data = await res.json();
         setUser(data.user); // Cập nhật lại thông tin user trong bộ nhớ web
@@ -64,7 +70,6 @@ export default function ProductFinder() {
       console.error("Lỗi khi lưu sở thích:", error);
     }
   };
-  
 
   const resetQuiz = () => {
     setStep(1);
@@ -75,7 +80,6 @@ export default function ProductFinder() {
   return (
     <div className="quiz-wrapper">
       <div className="quiz-container">
-        
         {/* THANH TIẾN ĐỘ */}
         {step < 4 && (
           <div className="quiz-header">
@@ -153,7 +157,7 @@ export default function ProductFinder() {
           <div className="quiz-results fade-in">
             <h2>Kết Quả Dành Riêng Cho Bạn</h2>
             <p className="result-subtitle">Dựa trên sở thích: {answers.gender} • {answers.occasion} • {answers.longevity}</p>
-            
+
             {loading ? (
               <div className="loading-spinner">Đang phân tích mùi hương...</div>
             ) : results.length > 0 ? (
@@ -167,16 +171,16 @@ export default function ProductFinder() {
                     <img src={product.image} alt={product.name} />
                     <h4>{product.name}</h4>
                     <p className="price">
-  £{product.prices && Object.values(product.prices).length > 0
-    ? Number(Object.values(product.prices)[0]).toFixed(2)
-    : "0.00"}
-</p>
-                    <button 
-  className="view-btn" 
-  onClick={() => navigate(`/product/${product.id}`)}
->
-  Xem chi tiết
-</button>
+                      £{product.prices && Object.values(product.prices).length > 0
+                        ? Number(Object.values(product.prices)[0]).toFixed(2)
+                        : "0.00"}
+                    </p>
+                    <button
+                      className="view-btn"
+                      onClick={() => navigate(`/product/${product.id}`)}
+                    >
+                      Xem chi tiết
+                    </button>
                   </div>
                 ))}
               </div>
@@ -185,11 +189,10 @@ export default function ProductFinder() {
                 <p>Rất tiếc, hiện chưa có mùi hương nào phù hợp tuyệt đối.</p>
               </div>
             )}
-            
+
             <button className="restart-btn" onClick={resetQuiz}>Làm bài Quiz khác</button>
           </div>
         )}
-
       </div>
     </div>
   );
