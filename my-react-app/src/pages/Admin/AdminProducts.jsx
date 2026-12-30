@@ -1,12 +1,18 @@
 // src/pages/Admin/AdminProducts.jsx
 import { useState, useEffect } from "react";
 
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+
 export default function AdminProducts() {
   const [products, setProducts] = useState([]);
 
   // Gọi API lấy danh sách sản phẩm từ DB hiển thị ra bảng
   useEffect(() => {
-    fetch("http://localhost:5000/api/products")
+    fetch(`${API_BASE}/api/products`)
       .then((res) => res.json())
       .then((data) => setProducts(data.items || []))
       .catch((err) => console.error("Lỗi:", err));
