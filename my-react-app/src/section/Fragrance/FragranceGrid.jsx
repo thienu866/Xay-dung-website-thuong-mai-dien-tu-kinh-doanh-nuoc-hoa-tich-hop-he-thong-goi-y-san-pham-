@@ -10,7 +10,11 @@ import LoginRequiredModal from "../../components/LoginRequiredModal/LoginRequire
 import BuyPanel from "../../components/BuyPanel/BuyPanel";
 import { getCart, saveCart } from "../../api/cart";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
 
 export default function FragranceGrid() {
   const { t } = useTranslation();
@@ -32,21 +36,19 @@ export default function FragranceGrid() {
   useEffect(() => {
     setLoadingItems(true);
 
-    // Lấy toàn bộ sản phẩm từ DB (hoặc lọc theo sở thích nếu đang làm phần cá nhân hóa)
     fetch(`${API_BASE}/api/products`)
       .then((res) => res.json())
       .then((data) => {
         const dbItems = data.items || [];
-        
-        // Chuyển đổi format từ DB sang format của thanh trượt
+
         const mappedItems = dbItems.map((item, index) => ({
           id: item.id || item._id || index,
-          bg: item.bg || "#1a1a1a", // Lấy màu nền từ DB, nếu không có thì màu mặc định
+          bg: item.bg || "#1a1a1a",
           imgDefault: item.image,
-          imgHover: item.image, // Có thể đổi nếu DB có 2 ảnh
+          imgHover: item.image,
           titleKey: item.name,
           subtitleKey: item.subtitle,
-          lightText: true, // Đặt màu chữ trắng mặc định
+          lightText: true,
           productId: item.id,
           productLink: `/product/${item.id}`,
           sizes: item.sizes || [],
@@ -63,7 +65,6 @@ export default function FragranceGrid() {
   // ✅ 3. LOGIC THANH TRƯỢT (CAROUSEL)
   const [currentIndex, setCurrentIndex] = useState(0);
   const itemsPerPage = 3;
-  // Tự động tính tổng số trang dựa trên số sản phẩm lấy từ DB
   const totalPages = Math.ceil(displayItems.length / itemsPerPage) || 1;
 
   const handlePrev = () => {
@@ -74,13 +75,11 @@ export default function FragranceGrid() {
     setCurrentIndex((prev) => (prev === totalPages - 1 ? 0 : prev + 1));
   };
 
-  // Cắt ra đúng 3 sản phẩm để hiển thị trên màn hình hiện tại
   const visibleItems = displayItems.slice(
     currentIndex * itemsPerPage,
     (currentIndex + 1) * itemsPerPage
   );
 
-  // Dữ liệu cho BuyPanel nếu khách bấm mua
   const currentItem = useMemo(
     () => displayItems.find((x) => x.id === selectedId) || displayItems[0],
     [selectedId, displayItems]
@@ -150,12 +149,10 @@ export default function FragranceGrid() {
       <h2 className="fragrance-title">{t("fragranceGrid.title")}</h2>
       <p className="fragrance-sub">{t("fragranceGrid.sub")}</p>
 
-      {/* Hiển thị chữ Loading nếu API đang lấy dữ liệu */}
       {loadingItems ? (
         <div style={{ textAlign: "center", padding: "50px" }}>Đang tải sản phẩm...</div>
       ) : (
         <div className="carousel-wrapper">
-          {/* Nút lùi */}
           <button className="carousel-arrow left" onClick={handlePrev}>
             &#10094;
           </button>
@@ -173,7 +170,6 @@ export default function FragranceGrid() {
                   onFocus={() => setSelectedId(it.id)}
                 >
                   <div className={cardClass} style={{ backgroundColor: it.bg }}>
-                    {/* LỚP MẶC ĐỊNH */}
                     <div className="fg-layer fg-layer--default">
                       <img src={it.imgDefault} alt={it.titleKey} />
                       <div className="fg-text fg-text--default">
@@ -182,20 +178,21 @@ export default function FragranceGrid() {
                       </div>
                     </div>
 
-                    {/* LỚP KHI DI CHUỘT (HOVER) */}
                     <div className="fg-layer fg-layer--hover">
                       <span className="badge">{t("fragranceGrid.badge")}</span>
                       <img src={it.imgHover} alt={it.titleKey} />
-                      
+
                       <div className="fg-text">
                         <h3>{it.titleKey}</h3>
                         <p>{it.subtitleKey}</p>
-                        
+
                         <div className="fg-footer">
-                          {/* Nút bấm chuyển hướng sang trang chi tiết */}
-                          <button 
-                            className="buy-btn" 
-                            onClick={() => navigate(it.productLink)}
+                          <button
+                            className="buy-btn"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              navigate(it.productLink);
+                            }}
                           >
                             XEM CHI TIẾT
                           </button>
@@ -208,7 +205,6 @@ export default function FragranceGrid() {
             })}
           </div>
 
-          {/* Nút tiến */}
           <button className="carousel-arrow right" onClick={handleNext}>
             &#10095;
           </button>
@@ -224,7 +220,7 @@ export default function FragranceGrid() {
         onCheckout={(qty) => handleCheckout(qty)}
         loading={loading}
       />
-      
+
       <LoginRequiredModal
         open={openLogin}
         onClose={() => setOpenLogin(false)}
