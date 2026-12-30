@@ -10,6 +10,12 @@ import DivinitySection from "../section/divinity/DivinitySection";
 import GenderBanners from "../section/Gender/GenderBanners";
 import Recommendation from "../components/Recommendation/Recommendation"; // Import component Recommendation
 
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+
 export default function Home() {
   const { user } = useAuth();
   const [recommendedItems, setRecommendedItems] = useState([]);
@@ -20,12 +26,12 @@ export default function Home() {
       const { gender, occasion, longevity } = user.scentProfile;
       const query = new URLSearchParams({ gender, occasion, longevity }).toString();
 
-      fetch(`http://localhost:5000/api/products?${query}`)
-        .then(res => res.json())
-        .then(data => {
-           setRecommendedItems(data.items || []);
+      fetch(`${API_BASE}/api/products?${query}`)
+        .then((res) => res.json())
+        .then((data) => {
+          setRecommendedItems(data.items || []);
         })
-        .catch(err => console.error("Lỗi tải gợi ý:", err));
+        .catch((err) => console.error("Lỗi tải gợi ý:", err));
     }
   }, [user]);
 
@@ -38,7 +44,6 @@ export default function Home() {
       <FragranceGrid />
       <DivinitySection />
       <GenderBanners />
-      
     </>
   );
 }
