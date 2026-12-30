@@ -19,6 +19,7 @@ import SearchPage from "./pages/SearchPage/SearchPage";
 import ProductFinder from "./components/ProductFinder/ProductFinder";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 import AdminProducts from "./pages/Admin/AdminProducts";
+import AdminOrders from "./pages/Admin/AdminOrders";
 
 export default function App() {
   return (
@@ -65,6 +66,7 @@ export default function App() {
         </ProtectedRoute>
       }>
         <Route index element={<AdminProducts />} /> 
+        <Route path="orders" element={<AdminOrders />} />
         <Route path="products" element={<AdminProducts />} />
       </Route>
 

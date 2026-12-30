@@ -80,32 +80,41 @@ export default function ChatBox() {
     setLoading(true);
 
     try {
-      const response = await axios.get(`http://localhost:5000/api/products/semantic-search?q=${text}`);
-      const products = response.data.items || [];
+      const lang = localStorage.getItem("lang") || "vi";
+      const { data } = await axios.post("http://localhost:5000/api/chat", {
+        message: text,
+        lang,
+      });
 
-      const answer = products.length > 0 
-        ? `Tôi tìm thấy ${products.length} mùi hương phù hợp nhất với yêu cầu của bạn:`
-        : t("chat.notUnderstand") || "Xin lỗi, tôi chưa tìm thấy sản phẩm nào phù hợp với yêu cầu này.";
+      const answer =
+        data?.answer ||
+        t("chat.notUnderstand") ||
+        "Xin lỗi, tôi chưa tìm thấy sản phẩm nào phù hợp với yêu cầu này.";
+      const products = Array.isArray(data?.products) ? data.products : [];
 
-      const botMsg = {
-        id: Date.now() + 1,
-        role: "assistant",
-        content: answer,
-        products: products, 
-      };
-
-      setMsgs((prev) => [...prev, botMsg]);
+      setMsgs((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          role: "assistant",
+          content: answer,
+          products,
+        },
+      ]);
     } catch (e) {
       console.log("CHAT ERROR:", e?.message);
       setMsgs((prev) => [
         ...prev,
-        { id: Date.now() + 2, role: "assistant", content: t("chat.error") || "Có lỗi xảy ra khi kết nối với AI." },
+        {
+          id: Date.now() + 2,
+          role: "assistant",
+          content: t("chat.error") || "Có lỗi xảy ra khi kết nối với AI.",
+        },
       ]);
     } finally {
       setLoading(false);
     }
   }
-
   function onKeyDown(e) {
     if (e.key === "Enter") onSend();
   }

@@ -21,8 +21,16 @@ function outOfScopeAnswer(lang) {
 /* =====================
    UTILS
 ===================== */
+function stripDiacritics(s = "") {
+  return String(s)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D");
+}
+
 function normalize(s = "") {
-  return String(s).toLowerCase().trim();
+  return stripDiacritics(String(s)).toLowerCase().trim();
 }
 
 function scoreMatch(query, text) {
@@ -31,24 +39,37 @@ function scoreMatch(query, text) {
   if (!q || !t) return 0;
 
   let score = 0;
-  const words = q.split(/\s+/).filter((w) => w.length >= 3);
+  const words = q.split(/\s+/).filter((w) => w.length >= 2);
   for (const w of words) if (t.includes(w)) score += 1;
 
-  if (t.includes(q) && q.length >= 4) score += 3;
+  if (t.includes(q) && q.length >= 3) score += 3;
   return score;
 }
 
 function pickTopProducts(message, limit = 3) {
-  return (ALL_PRODUCTS || [])
+  const q = normalize(message);
+
+  const scored = (ALL_PRODUCTS || [])
     .map((p) => {
       const hay = `${p.id} ${p.name} ${p.subtitle} ${(p.sizes || []).join(
         " "
       )} ${Object.keys(p.prices || {}).join(" ")}`;
-      return { p, score: scoreMatch(message, hay) };
+      return { p, score: scoreMatch(q, hay) };
     })
-    .sort((a, b) => b.score - a.score)
     .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
     .slice(0, limit);
+
+  if (scored.length) return scored;
+
+  // Fallback nhẹ cho truy vấn chung theo giới tính/nhóm nước hoa
+  const isGenderQuery =
+    /\b(nuoc hoa|perfume|fragrance|nam|men|for men|nu|women|for women|unisex)\b/.test(q);
+  if (isGenderQuery) {
+    return (ALL_PRODUCTS || []).slice(0, limit).map((p) => ({ p, score: 1 }));
+  }
+
+  return [];
 }
 
 function detectFaqIntent(message) {
