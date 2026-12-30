@@ -1,9 +1,18 @@
-import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+
+import {
+  PayPalScriptProvider,
+  PayPalButtons,
+} from "@paypal/react-paypal-js";
 import axios from "axios";
 import "./PayPalModal.css";
 import { useEffect } from "react";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+
 const CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID;
 
 export default function PayPalModal({
@@ -13,41 +22,65 @@ export default function PayPalModal({
   currency = "GBP",
   onSuccess,
 }) {
-  // ❌ Không render nếu modal đóng
-  if (!open) return null;
-
-  // ❌ Không có client ID
-  if (!CLIENT_ID) {
-    console.error("Missing VITE_PAYPAL_CLIENT_ID");
-    return <div className="pp-error">PayPal configuration error</div>;
-  }
-
-  // 🔒 Khóa scroll khi mở modal
+  // Khóa scroll khi mở modal
   useEffect(() => {
-    if (open) document.body.style.overflow = "hidden";
-    return () => (document.body.style.overflow = "");
+    if (open) {
+      document.body.style.overflow = "hidden";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
-  // ⌨️ Đóng modal bằng ESC
+  // Đóng modal bằng ESC
   useEffect(() => {
-    function onKey(e) {
-      if (e.key === "Escape") onClose?.();
+    if (!open) return;
+
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        onClose?.();
+      }
     }
-    if (open) window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open, onClose]);
+
+  // Không render nếu modal đóng
+  if (!open) return null;
+
+  // Kiểm tra PayPal Client ID
+  if (!CLIENT_ID) {
+    console.error("Missing VITE_PAYPAL_CLIENT_ID");
+    return (
+      <div className="pp-error">
+        PayPal configuration error
+      </div>
+    );
+  }
 
   return (
     <div className="pp-backdrop" onClick={onClose}>
-      <div className="pp-modal" onClick={(e) => e.stopPropagation()}>
-        <button className="pp-close" onClick={onClose} aria-label="Close">
+      <div
+        className="pp-modal"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="pp-close"
+          onClick={onClose}
+          aria-label="Close"
+        >
           ✕
         </button>
 
         <div className="pp-title"></div>
 
         <PayPalScriptProvider
-          key={currency} // reload SDK khi đổi currency
+          key={currency}
           options={{
             clientId: CLIENT_ID,
             currency,
@@ -68,7 +101,10 @@ export default function PayPalModal({
                   }
                 );
 
-                if (!data.orderID) throw new Error("No orderID returned");
+                if (!data.orderID) {
+                  throw new Error("No orderID returned");
+                }
+
                 return data.orderID;
               } catch (err) {
                 console.error("Create order error:", err);
