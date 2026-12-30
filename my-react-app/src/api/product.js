@@ -1,13 +1,11 @@
-import axios from "axios";
-
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { api } from "./client";
 
 export const getProducts = async () => {
-  const res = await axios.get(`${API}/api/products`);
+  const res = await api.get("/api/products");
   return res.data;
 };
 
 export const getProductById = async (id) => {
-  const res = await axios.get(`${API}/api/products/${id}`);
+  const res = await api.get(`/api/products/${id}`);
   return res.data;
 };

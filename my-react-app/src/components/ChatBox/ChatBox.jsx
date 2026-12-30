@@ -4,9 +4,15 @@ import axios from "axios";
 import "./ChatBox.css";
 import { Link } from "react-router-dom";
 
+
+
 export default function ChatBox() {
   const { t, i18n } = useTranslation();
-
+  const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isListening, setIsListening] = useState(false); // ✅ Trạng thái Micro
@@ -81,10 +87,10 @@ export default function ChatBox() {
 
     try {
       const lang = localStorage.getItem("lang") || "vi";
-      const { data } = await axios.post("http://localhost:5000/api/chat", {
-        message: text,
-        lang,
-      });
+      const { data } = await axios.post(`${API_BASE}/api/chat`, {
+  message: text,
+  lang,
+});
 
       const answer =
         data?.answer ||
