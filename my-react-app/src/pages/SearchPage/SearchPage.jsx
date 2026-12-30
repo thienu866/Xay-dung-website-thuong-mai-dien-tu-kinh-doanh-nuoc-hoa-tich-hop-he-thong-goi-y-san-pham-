@@ -2,7 +2,11 @@ import "./SearchPage.css";
 import { useMemo, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
 
 export default function SearchPage() {
   const [params, setParams] = useSearchParams();
