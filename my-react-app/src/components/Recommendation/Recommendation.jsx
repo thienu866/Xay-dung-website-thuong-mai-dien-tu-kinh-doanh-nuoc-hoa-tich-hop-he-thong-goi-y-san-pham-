@@ -2,10 +2,16 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext"; // Sửa lại đường dẫn nếu cần
 
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE ||
+  "http://localhost:5000"
+).replace(/\/+$/, "");
+
 export default function Recommendation() {
   const { user } = useAuth();
   const [recommendedItems, setRecommendedItems] = useState([]);
-  
+
   // State điều khiển nút đóng (nút "X")
   const [isVisible, setIsVisible] = useState(true);
 
@@ -15,7 +21,7 @@ export default function Recommendation() {
       const { gender, occasion, longevity } = user.scentProfile;
       const query = new URLSearchParams({ gender, occasion, longevity }).toString();
 
-      fetch(`http://localhost:5000/api/products?${query}`)
+      fetch(`${API_BASE}/api/products?${query}`)
         .then((res) => res.json())
         .then((data) => {
           setRecommendedItems(data.items || []);
