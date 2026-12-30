@@ -1,4 +1,4 @@
-import "./loginRequiredModal.css";
+import "./LoginRequiredModal.css";
 import { useNavigate } from "react-router-dom";
 
 export default function LoginRequiredModal({ open, onClose, from = "/" }) {
