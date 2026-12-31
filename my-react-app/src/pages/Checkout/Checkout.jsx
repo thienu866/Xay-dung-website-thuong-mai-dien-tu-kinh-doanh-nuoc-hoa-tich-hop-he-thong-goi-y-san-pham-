@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
@@ -7,6 +7,9 @@ import PayPalModal from "../../components/PayPalModal/PayPalModal";
 import CheckoutSuccessModal from "../../components/CheckoutSuccessModal/CheckoutSuccessModal";
 import "./Checkout.css";
 import { useTranslation } from "react-i18next";
+
+const COOLDOWN_MS = 1500;
+const WAKE_NOTICE_MS = 4000;
 
 export default function Checkout() {
   const { t } = useTranslation();
@@ -21,8 +24,21 @@ export default function Checkout() {
   const navigate = useNavigate();
 
   const [submitting, setSubmitting] = useState(false);
+  const [cooldown, setCooldown] = useState(false);
+  const [wakingNotice, setWakingNotice] = useState(false);
   const [serverErrors, setServerErrors] = useState([]);
   const [errors, setErrors] = useState({});
+
+  const inFlightRef = useRef(false);
+  const wakeTimerRef = useRef(null);
+  const cooldownTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (wakeTimerRef.current) clearTimeout(wakeTimerRef.current);
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    };
+  }, []);
 
   const subtotal = useMemo(() => totalPrice || 0, [totalPrice]);
 
@@ -77,7 +93,7 @@ export default function Checkout() {
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
-    if (submitting) return;
+    if (inFlightRef.current || submitting || cooldown) return;
 
     if (!isAuthenticated) return alert(t("checkout.alerts.loginFirst"));
     if (items.length === 0) return;
@@ -86,10 +102,16 @@ export default function Checkout() {
     setErrors(eObj);
     if (Object.keys(eObj).length > 0) return;
 
-    try {
-      setSubmitting(true);
-      setServerErrors([]);
+    inFlightRef.current = true;
+    setSubmitting(true);
+    setWakingNotice(false);
+    setServerErrors([]);
 
+    wakeTimerRef.current = setTimeout(() => {
+      setWakingNotice(true);
+    }, WAKE_NOTICE_MS);
+
+    try {
       const payload = {
         firstName: form.firstName,
         lastName: form.lastName,
@@ -110,7 +132,12 @@ export default function Checkout() {
       setLastOrderId(data?.orderId || "");
       setSuccessOpen(true);
     } catch (err) {
-      const msg = err?.response?.data?.message || t("checkout.alerts.checkoutFailed");
+      const isTimeout = err?.code === "ECONNABORTED";
+      const msg =
+        err?.response?.data?.message ||
+        (isTimeout
+          ? "Máy chủ đang khởi động (mất khoảng 1 phút), vui lòng đợi rồi thử lại."
+          : t("checkout.alerts.checkoutFailed"));
 
       const errs = err?.response?.data?.errors;
       if (Array.isArray(errs) && errs.length) {
@@ -120,12 +147,24 @@ export default function Checkout() {
 
       alert(msg);
     } finally {
+      if (wakeTimerRef.current) {
+        clearTimeout(wakeTimerRef.current);
+        wakeTimerRef.current = null;
+      }
+      setWakingNotice(false);
       setSubmitting(false);
+      inFlightRef.current = false;
+
+      setCooldown(true);
+      cooldownTimerRef.current = setTimeout(() => {
+        setCooldown(false);
+      }, COOLDOWN_MS);
     }
   };
 
   const shippingFee = form.deliveryOption === "nextday" ? 12 : 0;
   const total = subtotal + shippingFee;
+  const isBusy = submitting || cooldown;
 
   return (
     <div className="co-page">
@@ -139,7 +178,7 @@ export default function Checkout() {
                 type="button"
                 className="co-paypalBtn"
                 onClick={() => setPaypalOpen(true)}
-                disabled={items.length === 0}
+                disabled={items.length === 0 || isBusy}
               >
                 PayPal
               </button>
@@ -154,25 +193,25 @@ export default function Checkout() {
                 <div className="co-fields">
                   <div className="co-field">
                     <label className="co-label">{t("checkout.billing.firstName")}</label>
-                    <input className="co-input" name="firstName" value={form.firstName} onChange={onChange} />
+                    <input className="co-input" name="firstName" value={form.firstName} onChange={onChange} disabled={submitting} />
                     {errors.firstName && <div className="co-fieldError">{errors.firstName}</div>}
                   </div>
 
                   <div className="co-field">
                     <label className="co-label">{t("checkout.billing.lastName")}</label>
-                    <input className="co-input" name="lastName" value={form.lastName} onChange={onChange} />
+                    <input className="co-input" name="lastName" value={form.lastName} onChange={onChange} disabled={submitting} />
                     {errors.lastName && <div className="co-fieldError">{errors.lastName}</div>}
                   </div>
 
                   <div className="co-field co-span2">
                     <label className="co-label">{t("checkout.billing.email")}</label>
-                    <input className="co-input" name="email" value={form.email} onChange={onChange} />
+                    <input className="co-input" name="email" value={form.email} onChange={onChange} disabled={submitting} />
                     {errors.email && <div className="co-fieldError">{errors.email}</div>}
                   </div>
 
                   <div className="co-field co-span2">
                     <label className="co-label">{t("checkout.billing.country")}</label>
-                    <select className="co-input" name="country" value={form.country} onChange={onChange}>
+                    <select className="co-input" name="country" value={form.country} onChange={onChange} disabled={submitting}>
                       <option value="Vietnam">{t("checkout.countries.vietnam")}</option>
                       <option value="United Kingdom">{t("checkout.countries.uk")}</option>
                     </select>
@@ -180,30 +219,30 @@ export default function Checkout() {
 
                   <div className="co-field co-span2">
                     <label className="co-label">{t("checkout.billing.address1")}</label>
-                    <input className="co-input" name="address1" value={form.address1} onChange={onChange} />
+                    <input className="co-input" name="address1" value={form.address1} onChange={onChange} disabled={submitting} />
                     {errors.address1 && <div className="co-fieldError">{errors.address1}</div>}
                   </div>
 
                   <div className="co-field co-span2">
                     <label className="co-label">{t("checkout.billing.address2")}</label>
-                    <input className="co-input" name="address2" value={form.address2} onChange={onChange} />
+                    <input className="co-input" name="address2" value={form.address2} onChange={onChange} disabled={submitting} />
                     {errors.address2 && <div className="co-fieldError">{errors.address2}</div>}
                   </div>
 
                   <div className="co-field">
                     <label className="co-label">{t("checkout.billing.city")}</label>
-                    <input className="co-input" name="city" value={form.city} onChange={onChange} />
+                    <input className="co-input" name="city" value={form.city} onChange={onChange} disabled={submitting} />
                     {errors.city && <div className="co-fieldError">{errors.city}</div>}
                   </div>
 
                   <div className="co-field">
                     <label className="co-label">{t("checkout.billing.postcode")}</label>
-                    <input className="co-input" name="postcode" value={form.postcode} onChange={onChange} />
+                    <input className="co-input" name="postcode" value={form.postcode} onChange={onChange} disabled={submitting} />
                   </div>
 
                   <div className="co-field co-span2">
                     <label className="co-label">{t("checkout.billing.phone")}</label>
-                    <input className="co-input" name="phone" value={form.phone} onChange={onChange} />
+                    <input className="co-input" name="phone" value={form.phone} onChange={onChange} disabled={submitting} />
                     {errors.phone && <div className="co-fieldError">{errors.phone}</div>}
                   </div>
                 </div>
@@ -220,6 +259,7 @@ export default function Checkout() {
                       value="standard"
                       checked={form.deliveryOption === "standard"}
                       onChange={onChange}
+                      disabled={submitting}
                     />
                     <div className="co-radioText">
                       <div className="co-radioLine">{t("checkout.delivery.standard.line")}</div>
@@ -234,6 +274,7 @@ export default function Checkout() {
                       value="nextday"
                       checked={form.deliveryOption === "nextday"}
                       onChange={onChange}
+                      disabled={submitting}
                     />
                     <div className="co-radioText">
                       <div className="co-radioLine">{t("checkout.delivery.nextday.line")}</div>
@@ -270,6 +311,7 @@ export default function Checkout() {
                       value="card"
                       checked={form.paymentMethod === "card"}
                       onChange={onChange}
+                      disabled={submitting}
                     />
                     {t("checkout.payment.card")}
                   </label>
@@ -281,10 +323,26 @@ export default function Checkout() {
                       value="paypal"
                       checked={form.paymentMethod === "paypal"}
                       onChange={onChange}
+                      disabled={submitting}
                     />
                     PayPal
                   </label>
                 </div>
+
+                {wakingNotice && (
+                  <div
+                    style={{
+                      color: "#92400e",
+                      background: "#fef3c7",
+                      padding: "10px 12px",
+                      borderRadius: 6,
+                      marginBottom: 12,
+                      fontSize: 13,
+                    }}
+                  >
+                    Hệ thống đang khởi động (~1 phút), vui lòng đợi và không bấm thanh toán nhiều lần.
+                  </div>
+                )}
 
                 {serverErrors.length > 0 && (
                   <div className="co-errorBox">
@@ -300,13 +358,15 @@ export default function Checkout() {
                 <button
                   className="co-submit"
                   type="submit"
-                  disabled={submitting || items.length === 0}
+                  disabled={isBusy || items.length === 0}
                   title={items.length === 0 ? t("checkout.empty.cartEmpty") : ""}
                 >
                   {items.length === 0
                     ? t("checkout.submit.empty")
                     : submitting
                     ? t("checkout.submit.processing")
+                    : cooldown
+                    ? "Vui lòng đợi..."
                     : t("checkout.submit.payNow")}
                 </button>
               </section>
@@ -369,11 +429,16 @@ export default function Checkout() {
         </div>
       </div>
 
-      <PayPalModal open={paypalOpen} onClose={() => setPaypalOpen(false)} total={total}  currency="GBP"
-  onSuccess={() => {
-    setSuccessOpen(true);
-    clear();
-  }}/>
+      <PayPalModal
+        open={paypalOpen}
+        onClose={() => setPaypalOpen(false)}
+        total={total}
+        currency="GBP"
+        onSuccess={() => {
+          setSuccessOpen(true);
+          clear();
+        }}
+      />
 
       <CheckoutSuccessModal
         open={successOpen}

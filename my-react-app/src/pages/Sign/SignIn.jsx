@@ -1,9 +1,12 @@
 import "./auth.css";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signin } from "../../api/auth";
 import { useAuth } from "../../context/AuthContext";
 import { useTranslation } from "react-i18next";
+
+const COOLDOWN_MS = 1500;
+const WAKE_NOTICE_MS = 4000;
 
 export default function SignIn() {
   const navigate = useNavigate();
@@ -16,38 +19,80 @@ export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [cooldown, setCooldown] = useState(false);
+  const [wakingNotice, setWakingNotice] = useState(false);
   const [error, setError] = useState("");
+
+  const inFlightRef = useRef(false);
+  const wakeTimerRef = useRef(null);
+  const cooldownTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (wakeTimerRef.current) clearTimeout(wakeTimerRef.current);
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    };
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (inFlightRef.current || loading || cooldown) return;
+
+    inFlightRef.current = true;
     setError("");
     setLoading(true);
+    setWakingNotice(false);
+
+    wakeTimerRef.current = setTimeout(() => {
+      setWakingNotice(true);
+    }, WAKE_NOTICE_MS);
 
     try {
       const data = await signin({ email, password });
       login(data);
       navigate(from, { replace: true });
     } catch (err) {
+      const isTimeout = err?.code === "ECONNABORTED";
       const msg =
         err?.response?.data?.message ||
         err?.response?.data?.errors?.[0]?.msg ||
-        t("auth.signin.error");
+        (isTimeout
+          ? "Máy chủ đang khởi động (mất khoảng 1 phút), vui lòng thử lại."
+          : t("auth.signin.error"));
 
       setError(msg);
     } finally {
+      if (wakeTimerRef.current) {
+        clearTimeout(wakeTimerRef.current);
+        wakeTimerRef.current = null;
+      }
+      setWakingNotice(false);
       setLoading(false);
+      inFlightRef.current = false;
+
+      setCooldown(true);
+      cooldownTimerRef.current = setTimeout(() => {
+        setCooldown(false);
+      }, COOLDOWN_MS);
     }
   };
+
+  const isDisabled = loading || cooldown;
 
   return (
     <main className="auth-page">
       <div className="auth-card">
         <h1 className="auth-title">{t("auth.signIn")}</h1>
 
-<p className="auth-subtitle">
-  {t("auth.signinPage.subtitle")}
-</p>
+        <p className="auth-subtitle">
+          {t("auth.signinPage.subtitle")}
+        </p>
 
+        {wakingNotice && (
+          <p style={{ color: "#92400e", background: "#fef3c7", padding: "8px 12px", borderRadius: 6, marginBottom: 12, fontSize: 13 }}>
+            Hệ thống đang khởi động (~1 phút), vui lòng đợi và không bấm liên tục.
+          </p>
+        )}
 
         {error && (
           <p style={{ color: "crimson", marginBottom: 12 }}>{error}</p>
@@ -55,41 +100,41 @@ export default function SignIn() {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <label className="auth-label">
-  {t("auth.signinPage.email")}
-
+            {t("auth.signinPage.email")}
             <input
               className="auth-input"
               type="email"
               required
+              disabled={isDisabled}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </label>
 
           <label className="auth-label">
-  {t("auth.signinPage.password")}
-
+            {t("auth.signinPage.password")}
             <input
               className="auth-input"
               type="password"
               required
+              disabled={isDisabled}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </label>
 
-          <button className="auth-btn" disabled={loading}>
-  {loading
-    ? t("auth.signinPage.submitting")
-    : t("auth.signIn")}
-</button>
-
+          <button className="auth-btn" type="submit" disabled={isDisabled}>
+            {loading
+              ? t("auth.signinPage.submitting")
+              : cooldown
+              ? "Vui lòng đợi..."
+              : t("auth.signIn")}
+          </button>
 
           <p className="auth-foot">
-  {t("auth.signinPage.noAccount")}{" "}
-  <Link to="/signup">{t("auth.signUp")}</Link>
-</p>
-
+            {t("auth.signinPage.noAccount")}{" "}
+            <Link to="/signup">{t("auth.signUp")}</Link>
+          </p>
         </form>
       </div>
     </main>
