@@ -442,23 +442,32 @@ export default function Checkout() {
     if (!isAuthenticated) return alert(t("checkout.alerts.loginFirst"));
 
     try {
-      const payload = {
-        firstName: form.firstName.trim() || "PayPal",
-        lastName: form.lastName.trim() || "Customer",
-        email:
-          form.email.trim() ||
-          paypalDetails?.payer?.email_address ||
-          "paypal@sandbox.test",
-        phone: form.phone.trim() || "0000000000",
-        country: form.country,
-        address1: form.address1.trim() || "PayPal Express",
-        address2: form.address2.trim(),
-        city: form.city.trim() || "N/A",
-        postcode: form.postcode.trim(),
-        deliveryOption: form.deliveryOption,
-        paymentMethod: "paypal",
-        paypalOrderId: paypalDetails?.id || "",
-      };
+      
+const rawEmail =
+  form.email.trim() ||
+  paypalDetails?.payer?.email_address ||
+  "";
+
+const safeEmail =
+  rawEmail && !rawEmail.endsWith(".test")
+    ? rawEmail
+    : "paypal-sandbox@example.com";
+
+const payload = {
+  firstName: form.firstName.trim() || "PayPal",
+  lastName: form.lastName.trim() || "Customer",
+  email: safeEmail,
+  phone: form.phone.trim() || "0901234567",
+  country: form.country,
+  address1: form.address1.trim() || "PayPal Express",
+  address2: form.address2.trim(),
+  city: form.city.trim() || "Ho Chi Minh",
+  postcode: form.postcode.trim() || "700000",
+  deliveryOption: form.deliveryOption,
+  paymentMethod: "paypal",
+  paypalOrderId: paypalDetails?.id || "",
+};
+
 
       const data = await checkoutOrder(token, payload);
       setLastOrderId(data?.orderId || "");
