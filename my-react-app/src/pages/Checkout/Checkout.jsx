@@ -175,13 +175,17 @@ export default function Checkout() {
             <div className="co-card co-quick">
               <div className="co-quickTitle">{t("checkout.quick.title")}</div>
               <button
-                type="button"
-                className="co-paypalBtn"
-                onClick={() => setPaypalOpen(true)}
-                disabled={items.length === 0 || isBusy}
-              >
-                PayPal
-              </button>
+  type="button"
+  className="co-paypalBtn"
+  onClick={() => {
+    if (!isAuthenticated) return alert(t("checkout.alerts.loginFirst"));
+    if (items.length === 0) return;
+    setPaypalOpen(true);
+  }}
+  disabled={items.length === 0 || isBusy}
+>
+  PayPal
+</button>
             </div>
 
             <h1 className="co-title">{t("checkout.standard.title")}</h1>
@@ -430,15 +434,44 @@ export default function Checkout() {
       </div>
 
       <PayPalModal
-        open={paypalOpen}
-        onClose={() => setPaypalOpen(false)}
-        total={total}
-        currency="GBP"
-        onSuccess={() => {
-          setSuccessOpen(true);
-          clear();
-        }}
-      />
+  open={paypalOpen}
+  onClose={() => setPaypalOpen(false)}
+  total={total}
+  currency="GBP"
+  onSuccess={async (paypalDetails) => {
+    if (!isAuthenticated) return alert(t("checkout.alerts.loginFirst"));
+
+    try {
+      const payload = {
+        firstName: form.firstName.trim() || "PayPal",
+        lastName: form.lastName.trim() || "Customer",
+        email:
+          form.email.trim() ||
+          paypalDetails?.payer?.email_address ||
+          "paypal@sandbox.test",
+        phone: form.phone.trim() || "0000000000",
+        country: form.country,
+        address1: form.address1.trim() || "PayPal Express",
+        address2: form.address2.trim(),
+        city: form.city.trim() || "N/A",
+        postcode: form.postcode.trim(),
+        deliveryOption: form.deliveryOption,
+        paymentMethod: "paypal",
+        paypalOrderId: paypalDetails?.id || "",
+      };
+
+      const data = await checkoutOrder(token, payload);
+      setLastOrderId(data?.orderId || "");
+      clear();
+      setSuccessOpen(true);
+    } catch (err) {
+      alert(
+        err?.response?.data?.message ||
+          "Thanh toán thành công nhưng lưu đơn hàng thất bại."
+      );
+    }
+  }}
+/>
 
       <CheckoutSuccessModal
         open={successOpen}
